@@ -17,7 +17,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = ViewController()
+        
+        let userListVC = UserListViewController()
+            
+        let navigationController = UINavigationController(rootViewController: userListVC)
+            
+        window?.rootViewController = navigationController
         window?.makeKeyAndVisible()
     }
 

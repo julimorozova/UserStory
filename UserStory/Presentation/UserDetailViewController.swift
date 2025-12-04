@@ -7,11 +7,12 @@
 
 import UIKit
 
-class ViewController: UIViewController {
+class UserDetailViewController: UIViewController {
     
+    var user: User?
     
     private var isFullNameShown: Bool = true
-    private let fullName: String = "Anton Ivanov"
+    private var fullName: String?
     
     
     private lazy var imageView: UIImageView = {
@@ -38,14 +39,12 @@ class ViewController: UIViewController {
     
     private lazy var nameLabel: UILabel = {
         let label = UILabel(frame: CGRect(x: 16, y: 453, width: 358, height: 40))
-        label.text = fullName
         label.font = UIFont.systemFont(ofSize: 30, weight: .bold)
         return label
     }()
     
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel(frame: CGRect(x: 16, y: 501, width: 358, height: 21))
-        label.text = "iOS developer"
         return label
     }()
     
@@ -58,7 +57,6 @@ class ViewController: UIViewController {
     
     private lazy var addressLabel: UILabel = {
         let label = UILabel(frame: CGRect(x: 16, y: 530, width: 300, height: 21))
-        label.text = "Moscow, Red Square, 1"
         label.font = UIFont.systemFont(ofSize: 15)
         label.textColor = .secondaryLabel
         return label
@@ -86,6 +84,16 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setup()
+        
+        if let user = user {
+            fullName = user.name
+            nameLabel.text = user.name
+            descriptionLabel.text = user.job
+            addressLabel.text = user.address
+            if let image = user.image {
+                imageView.image = image
+            }
+        }
         
     }
 
@@ -144,7 +152,7 @@ class ViewController: UIViewController {
             nameLabel.text = fullName
         
         } else {
-            let firstName = fullName.components(separatedBy: " ").first ?? fullName
+            let firstName = fullName?.components(separatedBy: " ").first ?? fullName
             nameLabel.text = firstName
            
         }
@@ -181,13 +189,13 @@ class ViewController: UIViewController {
 
 }
 
-extension ViewController {
+extension UserDetailViewController {
     struct ViewModel {
         let name: String
     }
 }
 
-extension ViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+extension UserDetailViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
     func imagePickerController(
         _ picker: UIImagePickerController,
