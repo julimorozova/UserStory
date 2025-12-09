@@ -90,13 +90,10 @@ extension UserListViewController: UITableViewDataSource {
 
 extension UserListViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-            
         let selectedUser = users[indexPath.row]
-        let userDetailVC = UserDetailViewController()
-    
-        userDetailVC.user = selectedUser
-        navigationController?.pushViewController(userDetailVC, animated: true)
         
+        let userDetailVC = UserDetailViewController(user: selectedUser)
+        navigationController?.pushViewController(userDetailVC, animated: true)
         tableView.deselectRow(at: indexPath, animated: true)
     }
 }
