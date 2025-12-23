@@ -24,6 +24,16 @@ class UserListViewController: UIViewController {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         return tableView
     }()
+    
+    private let autolayoutButton: UIButton = {
+           let button = UIButton(type: .system)
+           button.setTitle("Open autolayout hw", for: .normal)
+           button.backgroundColor = .systemBlue
+           button.setTitleColor(.white, for: .normal)
+           button.layer.cornerRadius = 10
+           button.translatesAutoresizingMaskIntoConstraints = false
+           return button
+       }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,6 +41,7 @@ class UserListViewController: UIViewController {
         
         setup()
         featchData()
+        setupAutolayoutButton()
         
     }
 
@@ -62,6 +73,25 @@ class UserListViewController: UIViewController {
         }
         
     }
+    
+    private func setupAutolayoutButton() {
+        view.addSubview(autolayoutButton)
+        
+        NSLayoutConstraint.activate([
+            autolayoutButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            autolayoutButton.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            autolayoutButton.widthAnchor.constraint(equalToConstant: 250),
+            autolayoutButton.heightAnchor.constraint(equalToConstant: 50)
+        ])
+        
+        autolayoutButton.addTarget(self, action: #selector(openAutolayout), for: .touchUpInside)
+    }
+    
+    @objc private func openAutolayout() {
+            let autolayoutVC = AutolayoutViewController()
+            navigationController?.pushViewController(autolayoutVC, animated: true)
+            
+        }
 
 }
 

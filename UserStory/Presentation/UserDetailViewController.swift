@@ -13,66 +13,79 @@ class UserDetailViewController: UIViewController {
     private var isFullNameShown: Bool = true
     
     private var imageView: UIImageView = {
-        let imageView = UIImageView(frame: CGRect(x: 16, y: 87, width: 358, height: 358))
+        let imageView = UIImageView()
         imageView.image = UIImage(systemName: "person.fill")
-        imageView.contentMode = .scaleToFill
+        imageView.contentMode = .scaleAspectFill
         imageView.backgroundColor = .quaternaryLabel
         imageView.tintColor = .lightGray
         imageView.layer.cornerRadius = 40
         imageView.clipsToBounds = true
+        imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()
     
     private var cameraButton: UIButton = {
-        let button = UIButton(frame: CGRect(x: 294, y: 365, width: 80, height: 80))
+        let button = UIButton()
         button.setImage(UIImage(systemName: "camera.fill"), for: .normal)
         button.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(scale: .large), forImageIn: .normal)
         button.backgroundColor = .systemBlue
         button.tintColor = .white
         button.layer.cornerRadius = 40
+        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
     
     private var nameLabel: UILabel = {
-        let label = UILabel(frame: CGRect(x: 16, y: 453, width: 358, height: 40))
+        let label = UILabel()
         label.font = UIFont.systemFont(ofSize: 30, weight: .bold)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.setContentCompressionResistancePriority(.required, for: .horizontal)
         return label
     }()
     
     private var descriptionLabel: UILabel = {
-        let label = UILabel(frame: CGRect(x: 16, y: 501, width: 358, height: 21))
+        let label = UILabel()
+        label.font = UIFont.systemFont(ofSize: 17)
+        label.textColor = .label
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         return label
     }()
     
     private var toggleNameButton: UIButton = {
-        let button = UIButton(frame: CGRect(x: 330, y: 453, width: 40, height: 40))
+        let button = UIButton()
         button.setImage(UIImage(systemName: "arrow.left.arrow.right"), for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
     
     private var addressLabel: UILabel = {
-        let label = UILabel(frame: CGRect(x: 16, y: 530, width: 300, height: 21))
+        let label = UILabel()
         label.font = UIFont.systemFont(ofSize: 15)
         label.textColor = .secondaryLabel
+        label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
     
     private var copyAddressButton: UIButton = {
-        let button = UIButton(frame: CGRect(x: 330, y: 525, width: 40, height: 30))
+        let button = UIButton()
         button.setImage(UIImage(systemName: "doc.on.doc"), for: .normal)
         button.tintColor = .systemBlue
+        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
     
     private var editButton: UIButton = {
-        let button = UIButton(frame: CGRect(x: 16, y: 760, width: 358, height: 50))
+        let button = UIButton()
         button.setTitle("Edit", for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.layer.cornerRadius = 10
         button.layer.borderWidth = 1
         button.layer.borderColor = UIColor.black.cgColor
+        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
+    
     
     init(user: User) {
             self.user = user
@@ -87,6 +100,7 @@ class UserDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setup()
+        setupConstraints()
         configure()
         
     }
@@ -109,6 +123,48 @@ class UserDetailViewController: UIViewController {
         editButton.addTarget(self, action: #selector(didTapEditButton), for: .touchUpInside)
         
     }
+    
+    private func setupConstraints() {
+            NSLayoutConstraint.activate([
+                
+                imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
+                imageView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                imageView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+                imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor),
+                
+                cameraButton.trailingAnchor.constraint(equalTo: imageView.trailingAnchor),
+                cameraButton.bottomAnchor.constraint(equalTo: imageView.bottomAnchor),
+                cameraButton.widthAnchor.constraint(equalToConstant: 80),
+                cameraButton.heightAnchor.constraint(equalToConstant: 80),
+                
+                nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 20),
+                nameLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                nameLabel.trailingAnchor.constraint(equalTo: toggleNameButton.leadingAnchor, constant: -8),
+                
+                toggleNameButton.centerYAnchor.constraint(equalTo: nameLabel.centerYAnchor),
+                toggleNameButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+                toggleNameButton.widthAnchor.constraint(equalToConstant: 40),
+                toggleNameButton.heightAnchor.constraint(equalToConstant: 40),
+                
+                descriptionLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 8),
+                descriptionLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                descriptionLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+                
+                addressLabel.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 8),
+                addressLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                addressLabel.trailingAnchor.constraint(equalTo: copyAddressButton.leadingAnchor, constant: -8),
+                
+                copyAddressButton.centerYAnchor.constraint(equalTo: addressLabel.centerYAnchor),
+                copyAddressButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+                copyAddressButton.widthAnchor.constraint(equalToConstant: 40),
+                copyAddressButton.heightAnchor.constraint(equalToConstant: 30),
+               
+                editButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                editButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+                editButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20),
+                editButton.heightAnchor.constraint(equalToConstant: 50)
+            ])
+        }
     
     private func configure() {
         nameLabel.text = user.name
